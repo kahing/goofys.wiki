@@ -10,8 +10,8 @@ sudo yum install fuse
 首先打开GO语言官方下载页 https://golang.google.cn/dl/ ,这里使用二进制源码包来安装：
 
 ```
-wget https://golang.google.cn/dl/go1.14.5.linux-amd64.tar.gz #获取安装包
-tar zxvf go1.14.5.linux-amd64.tar.gz #解压
+wget https://golang.google.cn/dl/go1.15.linux-amd64.tar.gz #获取安装包
+tar zxvf go1.15.linux-amd64.tar.gz #解压
 go version #查看go版本，此处返回'command not found',原因为缺少环境变量配置
 ```
 

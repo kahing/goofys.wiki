@@ -62,7 +62,7 @@ aws_access_key_id = <AccessKey ID>
 aws_secret_access_key = <AccessKey Secret>  
 #<AccessKey ID>替换为阿里云OSS的AccessKey ID，<AccessKey Secret>替换为阿里云OSS的AccessKey Secret，建议使用RAM访问控制生成AccessKey，获取地址：https://ram.console.aliyun.com/
 mkdir /data/wwwroot/example.com/test-folder #新建空文件夹
-goofys --endpoint http://oss-us-east-1.aliyuncs.com --region oss-us-east-1 --uid=1001 --gid=1001 --file-mode=0666 --dir-mode=0777 -o allow_other facfox-upload /data/wwwroot/facfox.com/wp-content/uploads/orderfile
+goofys --subdomain --endpoint http://oss-us-east-1.aliyuncs.com --region oss-us-east-1 --uid=1001 --gid=1001 --file-mode=0666 --dir-mode=0777 -o allow_other facfox-upload /data/wwwroot/facfox.com/wp-content/uploads/orderfile
 #挂载阿里云OSS。其中'facfox-upload'是阿里云OSS的bucket名称
 ```
 ### **5. 常用设置**
@@ -90,7 +90,7 @@ goofys --endpoint http://oss-us-east-1.aliyuncs.com --region oss-us-east-1 --uid
     #
     # chkconfig: 2345 90 10
     # description: Activates/Deactivates goofys configured to start at boot time.
-    goofys --endpoint http://oss-us-east-1.aliyuncs.com --region oss-us-east-1 --uid=1001 --gid=1001 --file-mode=0666 --dir-mode=0777 -o allow_other oss-mybucket /data/wwwroot/example.com/test-folder
+    goofys --subdomain --endpoint http://oss-us-east-1.aliyuncs.com --region oss-us-east-1 --uid=1001 --gid=1001 --file-mode=0666 --dir-mode=0777 -o allow_other oss-mybucket /data/wwwroot/example.com/test-folder
     ```
     - 还需要执行命令：`chkconfig goofys on`
     

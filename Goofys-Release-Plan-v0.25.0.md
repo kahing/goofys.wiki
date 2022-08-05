@@ -42,14 +42,14 @@ This is the list of PRs we should try to merge into master and suggestions
 for the next step. The purpose of this list is purely a suggestion, not required work,
 and we can update it accordingly.
 
-| issue | PR | next step | actor |
-| --- | --- | --- | --- |
-| AWS SDK upgrade | [PR-706](https://github.com/kahing/goofys/pull/706) | Review and merge | Maintainer |
-| Azure SDK upgrade | [PR-680](https://github.com/kahing/goofys/pull/680) | Rebase and test | Community |
-| GCS upgrade | [PR-709](https://github.com/kahing/goofys/pull/709) | Review | Community |
-| Update to installation instructions | [PR-700](https://github.com/kahing/goofys/pull/700) | Review and merge | Maintainer |
-| Add user agent  | [PR-698](https://github.com/kahing/goofys/pull/698) | Review and merge | Maintainer |
-| Set FUSE FS subtype | [PR-675](https://github.com/kahing/goofys/pull/675) | Review and merge | Maintainer |
-| IO error with root INode | [PR-672](https://github.com/kahing/goofys/pull/672) | Review and merge | Maintainer |
-| Escape the special char in name correctly | [PR-579](https://github.com/kahing/goofys/pull/579) | Rebase and test | Community |
-| Fixing the creation of multiple inode creation for the same name | [PR-572](https://github.com/kahing/goofys/pull/572) | Rebase and test | Community |
+| issue | importance | PR | next step | actor |
+| --- | --- | --- | --- | --- |
+| AWS SDK upgrade | Fixes [#671](https://github.com/kahing/goofys/issues/671) | [PR-706](https://github.com/kahing/goofys/pull/706) | Review and merge | Maintainer |
+| Azure SDK upgrade | Fixes [#664](https://github.com/kahing/goofys/issues/664) | [PR-680](https://github.com/kahing/goofys/pull/680) | Rebase and test | Community |
+| GCS upgrade | Follows AWS and Azure SDK upgrade | [PR-709](https://github.com/kahing/goofys/pull/709) | Review | Community |
+| Update to installation instructions | Clarifies [#527](https://github.com/kahing/goofys/issues/527), [#664](https://github.com/kahing/goofys/issues/664). and  addresses [#628](https://github.com/kahing/goofys/issues/628) | [PR-700](https://github.com/kahing/goofys/pull/700) | Review and merge | Maintainer |
+| Add user agent | Enables to identify which requests come from goofys and which version if you enable [server access logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html) or [CloudTrail](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html) on your buckets | [PR-698](https://github.com/kahing/goofys/pull/698) | Review and merge | Maintainer |
+| Set FUSE FS subtype | Allows identifying mounts as "fuse.goofys" instead of only "fuse" | [PR-675](https://github.com/kahing/goofys/pull/675) | Review and merge | Maintainer |
+| IO error with root INode | This resolves [#522](https://github.com/kahing/goofys/issues/522) | [PR-672](https://github.com/kahing/goofys/pull/672) | Review and merge | Maintainer |
+| Escape the special char in name correctly | Fixes [#580](https://github.com/kahing/goofys/issues/580) | [PR-579](https://github.com/kahing/goofys/pull/579) | Rebase and test | Community |
+| Fixing the creation of multiple inode creation for the same name | Fix [#353](https://github.com/kahing/goofys/issues/353), [#377](https://github.com/kahing/goofys/issues/377) and [#571](https://github.com/kahing/goofys/issues/571) | [PR-572](https://github.com/kahing/goofys/pull/572) | Rebase and test | Community |

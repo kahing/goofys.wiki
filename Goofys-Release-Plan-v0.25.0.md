@@ -16,24 +16,24 @@ Prepared using:
 git log --format=oneline v0.24.0..HEAD
 ```
 
-| commit | PR | description |
-| --- | --- | --- |
-| 829d8e5 | [PR-689](https://github.com/kahing/goofys/pull/689) | switching fuse lib to upstream |
-| 08534b2 | [PR-614](https://github.com/kahing/goofys/pull/614) | Fix TestReadMyOwnWriteFuse for gcs |
-| e56d250 | [PR-614](https://github.com/kahing/goofys/pull/614) | Minimize go mod changes |
-| 12ba1df | [PR-614](https://github.com/kahing/goofys/pull/614) | Change GCS Init to use List (#81) |
-| db33ac2 | [PR-614](https://github.com/kahing/goofys/pull/614) | Skip TearDownSuite in GCS test if GCS credentials are not set (#83) |
-| c6e678c | [PR-614](https://github.com/kahing/goofys/pull/614) | Add GCS Backend to Goofys |
-| 697672b | [PR-562](https://github.com/kahing/goofys/pull/562) | use SetLevel() instead of Level = ? to prevent data race |
-| 0c99327 | | output done message for each file |
-| 0b22270 | | avoid double closing timeout channel |
-| a3542b1 | | update aws-sdk-go |
-| ac8dd4b | | upgrade s3proxy |
-| 17fb3d4 | | ETag could be nil, regression from previous commit |
-| 8af9f7e | [PR-504](https://github.com/kahing/goofys/pull/504) | Update README.md |
-| e420181 | [PR-504](https://github.com/kahing/goofys/pull/504) | Add Scaleway to list of compatible non-AWS S3 providers |
-| b12cef3 | [PR-549](https://github.com/kahing/goofys/pull/549) | The changes here make it so that there are no longer references being held to the s3 objects allocated during XMLToStruct in the s3 libraries. |
-| e3748e3 | | migrate to go module |
+| commit | importance | PR | description |
+| --- | --- | --- | --- |
+| 829d8e5 | Addresses [#676](https://github.com/kahing/goofys/issues/676), [#682](https://github.com/kahing/goofys/issues/682), [#674](https://github.com/kahing/goofys/issues/674), [#663](https://github.com/kahing/goofys/issues/663) | [PR-689](https://github.com/kahing/goofys/pull/689) | switching fuse lib to upstream |
+| 08534b2 | Add native GCS support | [PR-614](https://github.com/kahing/goofys/pull/614) | Fix TestReadMyOwnWriteFuse for gcs |
+| e56d250 | Add native GCS support | [PR-614](https://github.com/kahing/goofys/pull/614) | Minimize go mod changes |
+| 12ba1df | Add native GCS support | [PR-614](https://github.com/kahing/goofys/pull/614) | Change GCS Init to use List (#81) |
+| db33ac2 | Add native GCS support | [PR-614](https://github.com/kahing/goofys/pull/614) | Skip TearDownSuite in GCS test if GCS credentials are not set (#83) |
+| c6e678c | Add native GCS support | [PR-614](https://github.com/kahing/goofys/pull/614) | Add GCS Backend to Goofys |
+| 697672b | Fixes a data race | [PR-562](https://github.com/kahing/goofys/pull/562) | use SetLevel() instead of Level = ? to prevent data race |
+| 0c99327 | | | output done message for each file |
+| 0b22270 | | | avoid double closing timeout channel |
+| a3542b1 | | | update aws-sdk-go |
+| ac8dd4b | | | upgrade s3proxy |
+| 17fb3d4 | Fixes a regession | | ETag could be nil, regression from previous commit |
+| 8af9f7e | Update documentation | [PR-504](https://github.com/kahing/goofys/pull/504) | Update README.md |
+| e420181 | Update documentation | [PR-504](https://github.com/kahing/goofys/pull/504) | Add Scaleway to list of compatible non-AWS S3 providers |
+| b12cef3 | Memory optimization | [PR-549](https://github.com/kahing/goofys/pull/549) | The changes here make it so that there are no longer references being held to the s3 objects allocated during XMLToStruct in the s3 libraries. |
+| e3748e3 | | | migrate to go module |
 
 
 ## Changes to go in
@@ -52,4 +52,4 @@ and we can update it accordingly.
 | Set FUSE FS subtype | Allows identifying mounts as "fuse.goofys" instead of only "fuse" | [PR-675](https://github.com/kahing/goofys/pull/675) | Review and merge | Maintainer |
 | IO error with root INode | This resolves [#522](https://github.com/kahing/goofys/issues/522) | [PR-672](https://github.com/kahing/goofys/pull/672) | Review and merge | Maintainer |
 | Escape the special char in name correctly | Fixes [#580](https://github.com/kahing/goofys/issues/580) | [PR-579](https://github.com/kahing/goofys/pull/579) | Rebase and test | Community |
-| Fixing the creation of multiple inode creation for the same name | Fix [#353](https://github.com/kahing/goofys/issues/353), [#377](https://github.com/kahing/goofys/issues/377) and [#571](https://github.com/kahing/goofys/issues/571) | [PR-572](https://github.com/kahing/goofys/pull/572) | Rebase and test | Community |
+| Fixing the creation of multiple inode creation for the same name | Fixes [#353](https://github.com/kahing/goofys/issues/353), [#377](https://github.com/kahing/goofys/issues/377) and [#571](https://github.com/kahing/goofys/issues/571) | [PR-572](https://github.com/kahing/goofys/pull/572) | Rebase and test | Community |

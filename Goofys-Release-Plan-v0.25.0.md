@@ -13,11 +13,24 @@ merge into the code base before release.
 Prepared using:
 
 ```sh
-git log --format=oneline v0.24.0..HEAD
+git log --format=oneline --abbrev-commit v0.24.0..HEAD
 ```
 
 | commit | importance | PR | description |
 | --- | --- | --- | --- |
+| 8228feb | | | update jacobsa/fuse
+| dea41e0 | | | Add note on the correct package name required to mount on startup
+| 8f80df7 | | | fix build
+| 5ae08c0 | Fixes [#580](https://github.com/kahing/goofys/issues/580) | [PR-579](https://github.com/kahing/goofys/pull/579) | Escape the special char in name correctly
+| 5661a83 | Enables to identify which requests come from goofys and which version if you enable [server access logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html) or [CloudTrail](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html) on your buckets | [PR-698](https://github.com/kahing/goofys/pull/698) | change name to lower case
+| 34e7709 | Enables to identify which requests come from goofys and which version if you enable [server access logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html) or [CloudTrail](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html) on your buckets | [PR-698](https://github.com/kahing/goofys/pull/698) | Add Goofys as user agent for s3 request
+| cc76eec | Fixes [#664](https://github.com/kahing/goofys/issues/664) | [PR-680](https://github.com/kahing/goofys/pull/680) | fix(azure): use updated API
+| fa288b6 | Fixes [#671](https://github.com/kahing/goofys/issues/671) | [PR-706](https://github.com/kahing/goofys/pull/706) | Upgrade aws-sdk-go v1.44.37
+| f8792cd | Allows identifying mounts as "fuse.goofys" instead of only "fuse" | [PR-675](https://github.com/kahing/goofys/pull/675) | Set subtype to goofys
+| 486ead0 | | | Fix timeFormat for x-amz-date, two-digit day of month as per RFC 7231
+| e39a933 | | | update readme
+| 2b06485 | | | Support writing files larger than 1TB
+| f960f45 | Fixes [#724](https://github.com/kahing/goofys/issues/724) | [PR-725](https://github.com/kahing/goofys/pull/725) | Fix 32-bit constant overflow
 | 829d8e5 | Addresses [#676](https://github.com/kahing/goofys/issues/676), [#682](https://github.com/kahing/goofys/issues/682), [#674](https://github.com/kahing/goofys/issues/674), [#663](https://github.com/kahing/goofys/issues/663) | [PR-689](https://github.com/kahing/goofys/pull/689) | switching fuse lib to upstream |
 | 08534b2 | Add native GCS support | [PR-614](https://github.com/kahing/goofys/pull/614) | Fix TestReadMyOwnWriteFuse for gcs |
 | e56d250 | Add native GCS support | [PR-614](https://github.com/kahing/goofys/pull/614) | Minimize go mod changes |
@@ -44,12 +57,6 @@ and we can update it accordingly.
 
 | issue | importance | PR | next step | actor |
 | --- | --- | --- | --- | --- |
-| AWS SDK upgrade | Fixes [#671](https://github.com/kahing/goofys/issues/671) | [PR-706](https://github.com/kahing/goofys/pull/706) | Review and merge | Maintainer |
-| Azure SDK upgrade | Fixes [#664](https://github.com/kahing/goofys/issues/664) | [PR-680](https://github.com/kahing/goofys/pull/680) | Rebase and test | Community |
-| GCS upgrade | Follows AWS and Azure SDK upgrade | [PR-709](https://github.com/kahing/goofys/pull/709) | Review | Community |
 | Update to installation instructions | Clarifies [#527](https://github.com/kahing/goofys/issues/527), [#664](https://github.com/kahing/goofys/issues/664). and  addresses [#628](https://github.com/kahing/goofys/issues/628) | [PR-700](https://github.com/kahing/goofys/pull/700) | Review and merge | Maintainer |
-| Add user agent | Enables to identify which requests come from goofys and which version if you enable [server access logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html) or [CloudTrail](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html) on your buckets | [PR-698](https://github.com/kahing/goofys/pull/698) | Review and merge | Maintainer |
-| Set FUSE FS subtype | Allows identifying mounts as "fuse.goofys" instead of only "fuse" | [PR-675](https://github.com/kahing/goofys/pull/675) | Review and merge | Maintainer |
 | IO error with root INode | This resolves [#522](https://github.com/kahing/goofys/issues/522) | [PR-672](https://github.com/kahing/goofys/pull/672) | Review and merge | Maintainer |
-| Escape the special char in name correctly | Fixes [#580](https://github.com/kahing/goofys/issues/580) | [PR-579](https://github.com/kahing/goofys/pull/579) | Rebase and test | Community |
 | Fixing the creation of multiple inode creation for the same name | Fixes [#353](https://github.com/kahing/goofys/issues/353), [#377](https://github.com/kahing/goofys/issues/377) and [#571](https://github.com/kahing/goofys/issues/571) | [PR-572](https://github.com/kahing/goofys/pull/572) | Rebase and test | Community |
